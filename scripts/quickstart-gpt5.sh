@@ -3,19 +3,19 @@
 # quickstart-gpt5.sh - One-command setup for CCR×GPT-5 integration
 # 
 # Purpose: Give contributors a reproducible setup to run the CCR×GPT-5 PR stack locally  
-#          Uses review/llms-pr1-head (with CRITICAL normalization fixes) + feature/dev-workflow-docs
+#          Uses unified gpt5-complete-integration branches with ALL 6 PRs combined
 #
 # Usage:
 #   export OPENAI_API_KEY=sk-...
 #   bash quickstart-gpt5.sh
 #
 # This script will:
-# 1. Clone LLMS to review/llms-pr1-head (CRITICAL: has normalization fixes)
-# 2. Clone CCR to feature/dev-workflow-docs (has workflow + docs enhancements)
-# 3. Build LLMS with GPT-5 normalization fixes that prevent 400 errors
-# 4. Link LLMS to CCR using yalc (following dev-workflow pattern)  
-# 5. Build CCR with reasoning control + documentation enhancements
-# 6. Use existing CCR config.json with env-var interpolation
+# 1. Clone both repos to gpt5-complete-integration (unified branches)
+# 2. Build LLMS with COMPLETE GPT-5 integration (ALL normalization + API fixes)
+# 3. Link LLMS to CCR using yalc (following dev-workflow pattern)  
+# 4. Build CCR with COMPLETE enhancements (reasoning control + docs + workflows)
+# 5. Use existing CCR config.json with env-var interpolation
+# 6. Provide clean, tested GPT-5 integration with zero configuration
 
 set -e
 
@@ -34,9 +34,9 @@ echo ""
 # Configuration
 LLMS_REPO="https://github.com/semikolon/llms.git"
 CCR_REPO="https://github.com/semikolon/claude-code-router.git"
-LLMS_BRANCH="review/llms-pr1-head"  # Has critical normalization fixes (eb1424e)
-LLMS_COMMIT="eb1424e"  # MUST include normalization fixes for GPT-5 API compatibility
-CCR_BRANCH="feature/dev-workflow-docs"  # Latest CCR branch with all enhancements
+LLMS_BRANCH="gpt5-complete-integration"  # Unified branch with ALL 6 PRs combined
+LLMS_COMMIT="d43f50f"  # Complete integration of all PR work
+CCR_BRANCH="gpt5-complete-integration"  # Unified CCR branch with all enhancements
 WORK_DIR="${HOME}/gpt5-test"
 CCR_CONFIG="${HOME}/.claude-code-router/config.json"
 
